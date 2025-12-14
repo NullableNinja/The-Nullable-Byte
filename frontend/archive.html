@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Archive - The Nullable Byte</title>
+    <meta name="description" content="Browse all articles from The Nullable Byte">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark-mode">
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><span class="bracket">{</span> The Nullable Byte <span class="bracket">}</span></h1>
+                    <p class="tagline">Thoughts from NullableNinja</p>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html">Home</a>
+                    <a href="archive.html" class="active">Archive</a>
+                    <div id="theme-switcher"></div>
+                    <a href="admin.html" class="admin-link">Admin</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="archive-header" style="padding: 4rem 0 2rem; text-align: center;">
+            <h2 style="font-size: 3rem; margin-bottom: 1rem;">Article Archive</h2>
+            <p style="color: var(--text-secondary); font-size: 1.2rem;">
+                Browse all published articles
+            </p>
+        </section>
+
+        <section class="blog-posts">
+            <div class="section-header">
+                <div class="filters" style="margin: 0 auto;">
+                    <input type="text" id="search-input" placeholder="Search articles..." 
+                           style="padding: 0.75rem 1rem; background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 6px; font-family: var(--font-sans); width: 300px;">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div id="posts-container" class="posts-grid">
+                <div class="loading">Loading articles...</div>
+            </div>
+            
+            <div class="pagination" id="pagination"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>The Nullable Byte</h3>
+                    <p>Exploring code, creativity, and everything in between.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">Twitter</a>
+                        <a href="http://localhost:5000/api/rss">RSS Feed</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <p>&copy; 2025 NullableNinja. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+</html>

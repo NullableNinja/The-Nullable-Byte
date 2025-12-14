@@ -1,0 +1,198 @@
+/* ============================================
+   Theme Switcher UI Styles
+   Elegant dropdown selector for theme switching
+   ============================================ */
+
+.theme-selector {
+    position: relative;
+    z-index: 1000;
+}
+
+.theme-selector-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: var(--shadow-soft);
+}
+
+.theme-selector-trigger:hover {
+    background: var(--bg-paper-light);
+    border-color: var(--accent-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+.theme-selector-trigger.active {
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-zen);
+}
+
+.theme-icon {
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.theme-label {
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.theme-arrow {
+    font-size: 0.7rem;
+    margin-left: 0.25rem;
+    transition: transform 0.3s ease;
+}
+
+.theme-selector-trigger.active .theme-arrow {
+    transform: rotate(180deg);
+}
+
+/* Dropdown Menu */
+.theme-dropdown {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    right: 0;
+    min-width: 320px;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    box-shadow: var(--shadow-strong);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.theme-dropdown.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+/* Theme Options */
+.theme-option {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.theme-option:last-child {
+    border-bottom: none;
+}
+
+.theme-option:hover {
+    background: var(--bg-tertiary);
+}
+
+.theme-option.active {
+    background: rgba(var(--accent-primary-rgb, 122, 155, 118), 0.1);
+}
+
+/* Color Preview */
+.theme-preview {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.theme-color {
+    width: 20px;
+    height: 20px;
+    border-radius: 4px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* Theme Info */
+.theme-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.theme-name {
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.25rem;
+    color: var(--text-primary);
+}
+
+.theme-description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Active Check Mark */
+.theme-check {
+    color: var(--accent-primary);
+    font-weight: bold;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* Theme Transition Effect */
+body.theme-transitioning {
+    transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+body.theme-transitioning * {
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .theme-dropdown {
+        right: 0;
+        left: auto;
+        min-width: 280px;
+    }
+    
+    .theme-selector-trigger {
+        padding: 0.625rem 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .theme-label {
+        display: none;
+    }
+    
+    .theme-option {
+        padding: 0.875rem 1rem;
+    }
+}
+
+/* Accessibility */
+.theme-selector-trigger:focus-visible,
+.theme-option:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+}
+
+/* Animation for color preview on hover */
+.theme-option:hover .theme-color {
+    transform: scale(1.1);
+    transition: transform 0.2s ease;
+}

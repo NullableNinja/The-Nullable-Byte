@@ -1,0 +1,250 @@
+/* ============================================
+   THEME: Autumn Cabin - Cozy Warmth
+   Description: Warm, nostalgic, inviting
+   Colors: Burnt orange, deep brown, golden yellow
+   ============================================ */
+
+:root[data-theme="autumn-cabin"] {
+    /* === Background Layers === */
+    --bg-primary: #1a0f0a;           /* Deep cabin shadow */
+    --bg-secondary: #2a1810;         /* Dark wood */
+    --bg-tertiary: #3d2417;          /* Warm brown */
+    --bg-paper: #4a2c2a;             /* Aged paper */
+    --bg-paper-light: #5c3932;       /* Light wood */
+    
+    /* === Text Colors === */
+    --text-primary: #fef3e2;         /* Warm white */
+    --text-secondary: #e8d5c4;       /* Cream */
+    --text-muted: #b8a394;           /* Faded brown */
+    
+    /* === Autumn Accent Colors === */
+    --accent-primary: #cc5500;       /* Burnt orange */
+    --accent-secondary: #f4a261;     /* Golden yellow */
+    --accent-tertiary: #a8594f;      /* Rust red */
+    --accent-hover: #e67635;         /* Bright orange */
+    --autumn-gold: #d4a373;          /* Autumn gold */
+    --autumn-rust: #8b4513;          /* Deep rust */
+    --autumn-maple: #d2691e;         /* Maple leaf */
+    --firelight: #ff8c42;            /* Fire glow */
+    
+    /* === Shadows === */
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.35);
+    --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.45);
+    --shadow-strong: 0 16px 64px rgba(0, 0, 0, 0.55);
+    --shadow-zen: 0 4px 20px rgba(204, 85, 0, 0.25);
+    --shadow-glow: 0 0 30px rgba(255, 140, 66, 0.2);
+    
+    /* === Paper-Fu Elements === */
+    --border-color: rgba(204, 85, 0, 0.3);
+    --border-paper: 1px solid rgba(244, 162, 97, 0.2);
+    --tape-color: #d4a373;
+    --tape-opacity: 0.7;
+    --sticky-yellow: #ffd89b;
+    
+    /* === Typography === */
+    --font-serif: 'Georgia', 'Palatino', serif;
+    --font-sans: 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    
+    /* === Interactive States === */
+    --hover-lift: -6px;
+    --hover-rotation: 0.5deg;
+    --hover-scale: 1.05;
+    
+    /* === Animation Timing === */
+    --animation-speed: 0.35s;
+    --animation-slow: 3.5s;
+}
+
+/* Autumn Cabin Background - Wood Grain with Warm Glow */
+:root[data-theme="autumn-cabin"] body::before {
+    background: 
+        /* Firelight glow from corners */
+        radial-gradient(circle at 10% 10%, rgba(255, 140, 66, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 90%, rgba(204, 85, 0, 0.06) 0%, transparent 40%),
+        /* Wood grain texture */
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 3px,
+            rgba(139, 69, 19, 0.05) 3px,
+            rgba(139, 69, 19, 0.05) 6px
+        ),
+        repeating-linear-gradient(
+            0deg,
+            rgba(74, 44, 42, 0.3),
+            rgba(74, 44, 42, 0.3) 1px,
+            transparent 1px,
+            transparent 60px
+        );
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    opacity: 0.8;
+}
+
+/* Falling leaves pattern overlay */
+:root[data-theme="autumn-cabin"] body::after {
+    background-image: 
+        /* SVG-style leaf patterns using gradients and shapes */
+        radial-gradient(ellipse 8px 12px at 12% 15%, rgba(204, 85, 0, 0.15) 0%, transparent 100%),
+        radial-gradient(ellipse 10px 14px at 45% 35%, rgba(244, 162, 97, 0.12) 0%, transparent 100%),
+        radial-gradient(ellipse 7px 11px at 78% 25%, rgba(168, 89, 79, 0.15) 0%, transparent 100%),
+        radial-gradient(ellipse 9px 13px at 25% 65%, rgba(210, 105, 30, 0.13) 0%, transparent 100%),
+        radial-gradient(ellipse 11px 15px at 88% 75%, rgba(204, 85, 0, 0.14) 0%, transparent 100%),
+        radial-gradient(ellipse 8px 12px at 55% 85%, rgba(244, 162, 97, 0.11) 0%, transparent 100%);
+    background-size: 300px 400px;
+    background-position: 0 0;
+    animation: fallLeaves 120s linear infinite;
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+@keyframes fallLeaves {
+    0% {
+        background-position: 0 0, 100px 0, 200px 0, 50px 0, 150px 0, 250px 0;
+    }
+    100% {
+        background-position: 0 100vh, 100px 100vh, 200px 100vh, 50px 100vh, 150px 100vh, 250px 100vh;
+    }
+}
+
+/* Maple leaf decorations in hero */
+:root[data-theme="autumn-cabin"] .hero::before {
+    content: '🍂';
+    position: absolute;
+    top: 15%;
+    right: 12%;
+    font-size: 2.5rem;
+    opacity: 0.12;
+    animation: floatLeaf 8s ease-in-out infinite;
+    transform-origin: center;
+}
+
+:root[data-theme="autumn-cabin"] .hero::after {
+    content: '🍁';
+    position: absolute;
+    bottom: 25%;
+    left: 8%;
+    font-size: 2rem;
+    opacity: 0.1;
+    animation: floatLeaf 10s ease-in-out infinite reverse;
+    transform-origin: center;
+}
+
+@keyframes floatLeaf {
+    0%, 100% { 
+        transform: translateY(0) rotate(0deg) translateX(0);
+    }
+    25% {
+        transform: translateY(-15px) rotate(5deg) translateX(5px);
+    }
+    50% { 
+        transform: translateY(-25px) rotate(-3deg) translateX(-5px);
+    }
+    75% {
+        transform: translateY(-15px) rotate(4deg) translateX(3px);
+    }
+}
+
+/* Warm firelight glow on cards */
+:root[data-theme="autumn-cabin"] .post-card::before {
+    background: linear-gradient(135deg, 
+        rgba(204, 85, 0, 0.15), 
+        rgba(255, 140, 66, 0.12));
+    filter: blur(20px);
+}
+
+/* Firelight shimmer on hover */
+:root[data-theme="autumn-cabin"] .post-card:hover {
+    box-shadow: 
+        0 16px 40px rgba(0, 0, 0, 0.4),
+        0 8px 20px rgba(204, 85, 0, 0.3),
+        inset 0 1px 0 rgba(255, 140, 66, 0.1);
+}
+
+/* Warm glow on buttons */
+:root[data-theme="autumn-cabin"] .subscribe-form button {
+    background: linear-gradient(135deg, 
+        var(--accent-primary), 
+        var(--accent-secondary));
+    box-shadow: 
+        0 4px 12px rgba(204, 85, 0, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+:root[data-theme="autumn-cabin"] .subscribe-form button:hover {
+    box-shadow: 
+        0 6px 20px rgba(204, 85, 0, 0.4),
+        0 2px 8px rgba(255, 140, 66, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* Wood grain effect on subscribe widget */
+:root[data-theme="autumn-cabin"] .subscribe-widget {
+    background: var(--bg-paper);
+    border: 1px solid rgba(204, 85, 0, 0.3);
+    position: relative;
+}
+
+:root[data-theme="autumn-cabin"] .subscribe-widget::before {
+    background: linear-gradient(135deg, 
+        rgba(204, 85, 0, 0.15), 
+        rgba(244, 162, 97, 0.1));
+    opacity: 0.8;
+}
+
+/* Rustic tape color */
+:root[data-theme="autumn-cabin"] .subscribe-widget::after {
+    background: var(--tape-color);
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.15),
+        0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* Warm sticky note */
+:root[data-theme="autumn-cabin"] .sticky-note {
+    background: var(--sticky-yellow);
+    color: #3d2417;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.25),
+        inset 0 -2px 0 rgba(204, 85, 0, 0.15);
+    border: 1px solid rgba(204, 85, 0, 0.2);
+}
+
+/* Floating badge - cozy autumn colors */
+:root[data-theme="autumn-cabin"] .floating-badge {
+    background: linear-gradient(135deg, 
+        var(--accent-primary), 
+        var(--firelight));
+    box-shadow: 
+        0 6px 20px rgba(204, 85, 0, 0.4),
+        0 3px 10px rgba(255, 140, 66, 0.3);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+}
+
+:root[data-theme="autumn-cabin"] .floating-badge:hover {
+    box-shadow: 
+        0 8px 24px rgba(204, 85, 0, 0.5),
+        0 4px 12px rgba(255, 140, 66, 0.4);
+}
+
+/* Warm tags with autumn colors */
+:root[data-theme="autumn-cabin"] .post-tag {
+    background: rgba(204, 85, 0, 0.15);
+    border: 1px solid rgba(204, 85, 0, 0.3);
+    color: var(--accent-secondary);
+}
+
+:root[data-theme="autumn-cabin"] .post-tag:hover {
+    background: var(--accent-primary);
+    color: #fef3e2;
+    box-shadow: 0 4px 10px rgba(204, 85, 0, 0.35);
+}
+
+/* Header with warm autumn accent */
+:root[data-theme="autumn-cabin"] .site-header::after {
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--accent-primary) 50%, 
+        transparent);
+    opacity: 0.4;
+}

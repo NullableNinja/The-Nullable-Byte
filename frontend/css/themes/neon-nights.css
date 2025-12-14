@@ -1,0 +1,320 @@
+/* ============================================
+   THEME: Neon Nights - 80s/90s Retro
+   Description: Vibrant neon, retro-digital, cyberpunk
+   Colors: Cyan, purple, hot pink, electric blue
+   ============================================ */
+
+:root[data-theme="neon-nights"] {
+    /* === Background Layers === */
+    --bg-primary: #0a0a0a;           /* Deep black */
+    --bg-secondary: #141414;         /* Charcoal */
+    --bg-tertiary: #1e1e1e;          /* Dark gray */
+    --bg-paper: #1a1a1a;             /* Card background */
+    --bg-paper-light: #242424;       /* Light cards */
+    
+    /* === Text Colors === */
+    --text-primary: #ffffff;         /* Pure white */
+    --text-secondary: #e0e0e0;       /* Light gray */
+    --text-muted: #999999;           /* Medium gray */
+    
+    /* === Neon Accent Colors === */
+    --accent-primary: #00d4ff;       /* Neon cyan */
+    --accent-secondary: #9d4edd;     /* Electric purple */
+    --accent-tertiary: #ff006e;      /* Hot pink */
+    --accent-hover: #4affff;         /* Bright cyan */
+    --neon-cyan: #00d4ff;            /* Cyan glow */
+    --neon-purple: #9d4edd;          /* Purple glow */
+    --neon-pink: #ff006e;            /* Pink glow */
+    --neon-green: #39ff14;           /* Electric green */
+    --neon-orange: #ff6600;          /* Neon orange */
+    
+    /* === Shadows === */
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.4);
+    --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.5);
+    --shadow-strong: 0 16px 64px rgba(0, 0, 0, 0.6);
+    --shadow-zen: 0 4px 20px rgba(0, 212, 255, 0.4);
+    --shadow-glow: 0 0 40px rgba(0, 212, 255, 0.5);
+    
+    /* === Paper-Fu Elements === */
+    --border-color: rgba(0, 212, 255, 0.5);
+    --border-paper: 1px solid rgba(0, 212, 255, 0.3);
+    --tape-color: #00d4ff;
+    --tape-opacity: 0.4;
+    --sticky-yellow: #ffff00;
+    
+    /* === Typography === */
+    --font-serif: 'Courier New', 'Courier', monospace;
+    --font-sans: 'Arial', 'Helvetica', sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    
+    /* === Interactive States === */
+    --hover-lift: -12px;
+    --hover-rotation: 0.8deg;
+    --hover-scale: 1.05;
+    
+    /* === Animation Timing === */
+    --animation-speed: 0.3s;
+    --animation-slow: 2.5s;
+}
+
+/* Retro Grid Background - Classic 80s Style */
+:root[data-theme="neon-nights"] body::before {
+    background: 
+        /* Neon glow spots */
+        radial-gradient(circle at 20% 30%, rgba(0, 212, 255, 0.15) 0%, transparent 25%),
+        radial-gradient(circle at 80% 70%, rgba(157, 78, 221, 0.15) 0%, transparent 25%),
+        radial-gradient(circle at 50% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 30%),
+        /* Cosmic gradient */
+        linear-gradient(180deg, 
+            rgba(0, 212, 255, 0.03) 0%,
+            rgba(157, 78, 221, 0.03) 50%,
+            rgba(255, 0, 110, 0.03) 100%);
+    background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%;
+    opacity: 1;
+}
+
+/* Retro Grid Lines - Perspective Grid */
+:root[data-theme="neon-nights"] body::after {
+    background-image: 
+        /* Horizontal grid lines */
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 39px,
+            rgba(0, 212, 255, 0.15) 39px,
+            rgba(0, 212, 255, 0.15) 40px
+        ),
+        /* Vertical grid lines */
+        repeating-linear-gradient(
+            90deg,
+            transparent,
+            transparent 39px,
+            rgba(157, 78, 221, 0.12) 39px,
+            rgba(157, 78, 221, 0.12) 40px
+        ),
+        /* Perspective lines creating depth */
+        repeating-linear-gradient(
+            45deg,
+            transparent,
+            transparent 80px,
+            rgba(255, 0, 110, 0.05) 80px,
+            rgba(255, 0, 110, 0.05) 81px
+        );
+    background-size: 100% 40px, 40px 100%, 120px 120px;
+    animation: gridPulse 8s ease-in-out infinite;
+    opacity: 0.6;
+}
+
+@keyframes gridPulse {
+    0%, 100% { 
+        opacity: 0.6;
+    }
+    50% { 
+        opacity: 0.8;
+    }
+}
+
+/* Neon geometric shapes in hero */
+:root[data-theme="neon-nights"] .hero::before {
+    content: '◢';
+    position: absolute;
+    top: 20%;
+    right: 15%;
+    font-size: 6rem;
+    color: var(--neon-cyan);
+    opacity: 0.15;
+    text-shadow: 
+        0 0 20px var(--neon-cyan),
+        0 0 40px var(--neon-cyan);
+    animation: neonPulse 3s ease-in-out infinite;
+}
+
+:root[data-theme="neon-nights"] .hero::after {
+    content: '◣';
+    position: absolute;
+    bottom: 30%;
+    left: 10%;
+    font-size: 5rem;
+    color: var(--neon-purple);
+    opacity: 0.15;
+    text-shadow: 
+        0 0 20px var(--neon-purple),
+        0 0 40px var(--neon-purple);
+    animation: neonPulse 3.5s ease-in-out infinite reverse;
+}
+
+@keyframes neonPulse {
+    0%, 100% { 
+        opacity: 0.15;
+        text-shadow: 
+            0 0 20px currentColor,
+            0 0 40px currentColor;
+    }
+    50% { 
+        opacity: 0.25;
+        text-shadow: 
+            0 0 30px currentColor,
+            0 0 60px currentColor,
+            0 0 80px currentColor;
+    }
+}
+
+/* Neon glow on cards */
+:root[data-theme="neon-nights"] .post-card {
+    border: 1px solid rgba(0, 212, 255, 0.3);
+}
+
+:root[data-theme="neon-nights"] .post-card::before {
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.2), 
+        rgba(157, 78, 221, 0.15));
+    filter: blur(25px);
+}
+
+:root[data-theme="neon-nights"] .post-card::after {
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.08) 0%, 
+        rgba(157, 78, 221, 0.05) 100%);
+}
+
+:root[data-theme="neon-nights"] .post-card:hover {
+    border-color: rgba(0, 212, 255, 0.6);
+    box-shadow: 
+        0 16px 40px rgba(0, 0, 0, 0.5),
+        0 0 40px rgba(0, 212, 255, 0.4),
+        inset 0 1px 0 rgba(0, 212, 255, 0.2);
+}
+
+/* Neon buttons with glow */
+:root[data-theme="neon-nights"] .subscribe-form button {
+    background: linear-gradient(135deg, 
+        var(--neon-cyan), 
+        var(--neon-purple));
+    box-shadow: 
+        0 4px 12px rgba(0, 212, 255, 0.4),
+        0 0 20px rgba(0, 212, 255, 0.3);
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+:root[data-theme="neon-nights"] .subscribe-form button:hover {
+    box-shadow: 
+        0 6px 20px rgba(0, 212, 255, 0.6),
+        0 0 40px rgba(0, 212, 255, 0.5),
+        0 0 60px rgba(157, 78, 221, 0.3);
+}
+
+/* Neon tape effect */
+:root[data-theme="neon-nights"] .subscribe-widget {
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    box-shadow: 
+        0 8px 32px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(0, 212, 255, 0.2);
+}
+
+:root[data-theme="neon-nights"] .subscribe-widget::before {
+    background: linear-gradient(135deg, 
+        rgba(0, 212, 255, 0.15), 
+        rgba(157, 78, 221, 0.15));
+    opacity: 0.3;
+    filter: blur(20px);
+}
+
+:root[data-theme="neon-nights"] .subscribe-widget::after {
+    background: var(--neon-cyan);
+    opacity: 0.4;
+    box-shadow: 
+        0 2px 10px rgba(0, 212, 255, 0.6),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Bright neon sticky note */
+:root[data-theme="neon-nights"] .sticky-note {
+    background: var(--sticky-yellow);
+    color: #0a0a0a;
+    font-family: 'Comic Sans MS', cursive;
+    font-weight: bold;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(255, 255, 0, 0.3);
+}
+
+/* Hot pink floating badge */
+:root[data-theme="neon-nights"] .floating-badge {
+    background: linear-gradient(135deg, 
+        var(--neon-pink), 
+        var(--neon-orange));
+    box-shadow: 
+        0 8px 24px rgba(255, 0, 110, 0.5),
+        0 0 40px rgba(255, 0, 110, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+:root[data-theme="neon-nights"] .floating-badge:hover {
+    box-shadow: 
+        0 12px 32px rgba(255, 0, 110, 0.6),
+        0 0 60px rgba(255, 0, 110, 0.5);
+}
+
+/* Neon tags */
+:root[data-theme="neon-nights"] .post-tag {
+    background: rgba(0, 212, 255, 0.15);
+    border: 1px solid rgba(0, 212, 255, 0.4);
+    color: var(--neon-cyan);
+    font-weight: 600;
+}
+
+:root[data-theme="neon-nights"] .post-tag:hover {
+    background: var(--neon-cyan);
+    color: #0a0a0a;
+    box-shadow: 
+        0 4px 12px rgba(0, 212, 255, 0.5),
+        0 0 20px rgba(0, 212, 255, 0.4);
+}
+
+/* Header with neon underline */
+:root[data-theme="neon-nights"] .site-header::after {
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--neon-cyan) 20%,
+        var(--neon-purple) 50%,
+        var(--neon-pink) 80%,
+        transparent);
+    opacity: 0.6;
+    box-shadow: 0 0 20px var(--neon-cyan);
+}
+
+/* Hero title with rainbow neon gradient */
+:root[data-theme="neon-nights"] .hero-title {
+    background: linear-gradient(135deg, 
+        var(--neon-cyan) 0%, 
+        var(--neon-purple) 50%,
+        var(--neon-pink) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    filter: drop-shadow(0 0 30px rgba(0, 212, 255, 0.4));
+    font-weight: 800;
+    letter-spacing: -0.03em;
+}
+
+/* Input fields with neon glow on focus */
+:root[data-theme="neon-nights"] .subscribe-form input:focus {
+    border-color: var(--neon-cyan);
+    box-shadow: 
+        0 0 0 3px rgba(0, 212, 255, 0.2),
+        0 0 20px rgba(0, 212, 255, 0.3);
+}
+
+/* Tag buttons with active neon state */
+:root[data-theme="neon-nights"] .tag-button.active {
+    background: linear-gradient(135deg, 
+        var(--neon-cyan), 
+        var(--neon-purple));
+    color: #ffffff;
+    border-color: transparent;
+    box-shadow: 
+        0 6px 16px rgba(0, 212, 255, 0.5),
+        0 0 30px rgba(0, 212, 255, 0.4);
+}

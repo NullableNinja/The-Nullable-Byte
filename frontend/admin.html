@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - The Nullable Byte</title>
+    
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/admin.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    <script src="js/theme-manager.js"></script>
+    <!-- Quill Rich Text Editor -->
+    <link href="https://cdn.quilljs.com/1.3.6/quill.snow.css" rel="stylesheet">
+</head>
+<body class="dark-mode admin-body">
+    <div class="admin-container">
+        <aside class="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Admin Panel</h2>
+                <p id="user-name"></p>
+            </div>
+            <nav class="admin-nav">
+                <a href="#" class="nav-item active" data-view="posts">
+                    <span class="icon">📝</span> Posts
+                </a>
+                <a href="#" class="nav-item" data-view="new-post">
+                    <span class="icon">➕</span> New Post
+                </a>
+                <a href="#" class="nav-item" data-view="media">
+                    <span class="icon">🖼️</span> Media Library
+                </a>
+                <a href="#" class="nav-item" data-view="subscribers">
+                    <span class="icon">👥</span> Subscribers
+                </a>
+                <a href="index.html" class="nav-item">
+                    <span class="icon">🏠</span> View Site
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <div id="theme-switcher" style="margin-bottom: 1rem;"></div>
+                <button id="logout-btn" class="btn-secondary">Logout</button>
+            </div>
+        </aside>
+
+        <main class="admin-main">
+            <!-- Login View -->
+            <div id="login-view" class="admin-view active">
+                <div class="login-container">
+                    <h1>Login to Admin Panel</h1>
+                    <form id="login-form">
+                        <div class="form-group">
+                            <label for="login-email">Email</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <div id="login-error" class="error-message"></div>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Posts List View -->
+            <div id="posts-view" class="admin-view">
+                <div class="view-header">
+                    <h2>All Posts</h2>
+                    <div class="view-actions">
+                        <select id="status-filter">
+                            <option value="">All Status</option>
+                            <option value="published">Published</option>
+                            <option value="draft">Draft</option>
+                            <option value="archived">Archived</option>
+                        </select>
+                        <button class="btn-primary" onclick="showView('new-post')">New Post</button>
+                    </div>
+                </div>
+                <div class="posts-table-container">
+                    <table class="posts-table">
+                        <thead>
+                            <tr>
+                                <th>Title</th>
+                                <th>Status</th>
+                                <th>Views</th>
+                                <th>Published</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="posts-table-body">
+                            <tr><td colspan="5" class="loading">Loading posts...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- New/Edit Post View -->
+            <div id="new-post-view" class="admin-view">
+                <div class="view-header">
+                    <h2 id="post-form-title">New Post</h2>
+                    <div class="view-actions">
+                        <button class="btn-secondary" onclick="showView('posts')">Cancel</button>
+                    </div>
+                </div>
+                <form id="post-form" class="post-form">
+                    <input type="hidden" id="post-id">
+                    
+                    <div class="form-row">
+                        <div class="form-group flex-2">
+                            <label for="post-title">Title *</label>
+                            <input type="text" id="post-title" required placeholder="Enter post title...">
+                        </div>
+                        <div class="form-group">
+                            <label for="post-status">Status</label>
+                            <select id="post-status">
+                                <option value="draft">Draft</option>
+                                <option value="published">Published</option>
+                                <option value="archived">Archived</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-excerpt">Excerpt</label>
+                        <textarea id="post-excerpt" rows="2" placeholder="Brief description (max 300 characters)..." maxlength="300"></textarea>
+                        <small class="char-count"><span id="excerpt-count">0</span>/300</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Featured Image</label>
+                        <div class="image-upload-container">
+                            <div id="featured-image-preview" class="image-preview"></div>
+                            <div class="image-upload-dropzone" id="image-dropzone">
+                                <input type="file" id="image-upload" accept="image/*" hidden>
+                                <div class="dropzone-content">
+                                    <span class="icon">📷</span>
+                                    <p>Drag & drop an image here or click to browse</p>
+                                    <button type="button" class="btn-secondary" onclick="document.getElementById('image-upload').click()">
+                                        Choose Image
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-content">Content *</label>
+                        <div id="editor-container" class="editor-container"></div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="post-category">Category</label>
+                            <input type="text" id="post-category" placeholder="e.g., Tutorial, Thoughts, Review">
+                        </div>
+                        <div class="form-group flex-2">
+                            <label for="post-tags">Tags</label>
+                            <input type="text" id="post-tags" placeholder="Separate tags with commas">
+                            <small>e.g., javascript, react, web-development</small>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="post-meta-description">Meta Description (SEO)</label>
+                        <textarea id="post-meta-description" rows="2" placeholder="Description for search engines..."></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="showView('posts')">Cancel</button>
+                        <button type="submit" class="btn-primary">
+                            <span id="save-btn-text">Save Post</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Media Library View -->
+            <div id="media-view" class="admin-view">
+                <div class="view-header">
+                    <h2>Media Library</h2>
+                    <button class="btn-primary" onclick="document.getElementById('media-upload').click()">
+                        Upload Image
+                    </button>
+                    <input type="file" id="media-upload" accept="image/*" multiple hidden>
+                </div>
+                <div id="media-grid" class="media-grid">
+                    <div class="loading">Loading media...</div>
+                </div>
+            </div>
+
+            <!-- Subscribers View -->
+            <div id="subscribers-view" class="admin-view">
+                <div class="view-header">
+                    <h2>Subscribers</h2>
+                    <div class="stats-cards">
+                        <div class="stat-card">
+                            <span class="stat-number" id="total-subscribers">0</span>
+                            <span class="stat-label">Total Active</span>
+                        </div>
+                        <div class="stat-card">
+                            <span class="stat-number" id="verified-subscribers">0</span>
+                            <span class="stat-label">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="info-message">
+                    Subscribers are managed automatically. Users subscribe through the website and receive email notifications for new posts.
+                </p>
+            </div>
+        </main>
+    </div>
+
+    <!-- Image Editor Modal -->
+    <div id="image-editor-modal" class="modal">
+        <div class="modal-content image-editor-modal">
+            <div class="modal-header">
+                <h3>Edit Image</h3>
+                <button class="modal-close" onclick="closeImageEditor()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="image-editor">
+                    <canvas id="image-canvas"></canvas>
+                    <div class="editor-controls">
+                        <div class="control-group">
+                            <label>Width:</label>
+                            <input type="number" id="img-width" min="100">
+                        </div>
+                        <div class="control-group">
+                            <label>Height:</label>
+                            <input type="number" id="img-height" min="100">
+                        </div>
+                        <button class="btn-secondary" onclick="resetImageDimensions()">Reset</button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-secondary" onclick="closeImageEditor()">Cancel</button>
+                <button class="btn-primary" onclick="saveImageEdits()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.quilljs.com/1.3.6/quill.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>

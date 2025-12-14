@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Nullable Byte - Thoughts from NullableNinja</title>
+    <meta name="description" content="Technical blog featuring tutorials, insights, and thoughts on software development">
+    
+    <!-- Base Styles -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-switcher.css">
+    <script src="js/theme-manager.js"></script>
+    
+    <link rel="alternate" type="application/rss+xml" title="The Nullable Byte RSS Feed" href="http://localhost:5000/api/rss">
+</head>
+<body class="dark-mode">
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1><span class="bracket">{</span> The Nullable Byte <span class="bracket">}</span></h1>
+                    <p class="tagline">Thoughts from NullableNinja</p>
+                </div>
+                <nav class="main-nav">
+                    <a href="index.html" class="active">Home</a>
+                    <a href="archive.html">Archive</a>
+                    <div id="theme-switcher"></div>
+                    <a href="admin.html" class="admin-link">Admin</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Floating Badge - Paper-Fu Element -->
+        <div class="floating-badge you-matter-btn paper-stack">
+            <span>✨ You Matter</span>
+        </div>
+
+        <section class="hero paper-stack">
+            <h2 class="hero-title masthead">Welcome to The Nullable Byte</h2>
+            <p class="hero-description newspaper-columns">
+                A space where code meets contemplation. Exploring the art and science of software development,
+                one byte at a time.
+            </p>
+        </section>
+
+        <div class="subscribe-widget paper-stack">
+            <div class="subscribe-content">
+                <h3>Never Miss a Post</h3>
+                <p>Get notified when new articles are published</p>
+                <form id="subscribe-form" class="subscribe-form">
+                    <input type="email" id="email" placeholder="your@email.com" required>
+                    <input type="text" id="name" placeholder="Your name (optional)">
+                    <button type="submit">Subscribe</button>
+                </form>
+                <div id="subscribe-message" class="message"></div>
+                <p class="subscriber-count">
+                    <span id="subscriber-count">0</span> developers already subscribed
+                </p>
+            </div>
+        </div>
+
+        <section class="blog-posts paper-stack newspaper-columns">
+            <div class="section-header">
+                <h2>Latest Articles</h2>
+                <!-- Sticky Note decoration -->
+                <div class="sticky-note">
+                    <span class="sticky-text">Check these out! 📝</span>
+                </div>
+                <div class="filters">
+                    <select id="category-filter">
+                        <option value="">All Categories</option>
+                    </select>
+                    <div class="tags-filter" id="tags-filter"></div>
+                </div>
+            </div>
+            <div id="posts-container" class="posts-grid">
+                <div class="loading">Loading articles...</div>
+            </div>
+            <div class="pagination" id="pagination"></div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>The Nullable Byte</h3>
+                    <p>Exploring code, creativity, and everything in between.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Connect</h3>
+                    <div class="social-links">
+                        <a href="#">GitHub</a>
+                        <a href="#">Twitter</a>
+                        <a href="http://localhost:5000/api/rss">RSS Feed</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Legal</h3>
+                    <p>&copy; 2025 NullableNinja. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/blog.js"></script>
+</body>
+</html>

@@ -1,0 +1,891 @@
+/* ============================================
+   THEME: Modern Editorial / Magazine
+   Paper-Fu Design System Implementation
+   Description: Bold, clean, professional publishing with tactile craft aesthetic
+   ============================================ */
+
+:root[data-theme="modern-editorial"] {
+    /* === Color Palette === */
+    --bg-primary: #f5f5f2;           /* Canvas background */
+    --bg-secondary: #ecebe7;         /* Secondary layer */
+    --bg-tertiary: #e0dfdb;          /* Tertiary layer */
+    --bg-paper: #fcfcfa;             /* Paper white */
+    --bg-paper-light: #f3f3f1;       /* Light paper */
+    --bg-paper-shadow: #e9e9e6;      /* Shadow paper */
+    
+    --text-primary: #181818;          /* Main text - dark on light */
+    --text-secondary: #444444;        /* Secondary text */
+    --text-muted: #666666;            /* Muted text */
+    
+    /* === Editorial Accent Colors === */
+    --accent-primary: #181818;        /* Black for lines */
+    --accent-secondary: #888888;     /* Muted gray */
+    --accent-tertiary: #e5e5e3;       /* Light gray */
+    --accent-hover: #333333;          /* Darker on hover */
+    
+    /* === Paper-Fu Elements === */
+    --border-color: #181818;
+    --border-paper: 2px solid #181818;
+    --tape-color: #f5f5f0;
+    --tape-opacity: 0.85;
+    --sticky-yellow: #fff9e6;
+    
+    /* === Shadows - Paper-Fu Layered === */
+    --shadow-soft: 0 2px 8px rgba(24, 24, 24, 0.08);
+    --shadow-medium: 0 4px 16px rgba(24, 24, 24, 0.12);
+    --shadow-strong: 0 8px 32px rgba(24, 24, 24, 0.16);
+    --shadow-layer-1: 0 6px 20px rgba(24, 24, 24, 0.10);
+    --shadow-layer-2: 0 12px 36px rgba(24, 24, 24, 0.08);
+    --shadow-layer-3: 0 18px 48px rgba(24, 24, 24, 0.06);
+    
+    /* === Typography === */
+    --font-serif: 'EB Garamond', 'Georgia', serif;
+    --font-sans: 'News Cycle', 'Inter', Arial, sans-serif;
+    --font-mono: 'Fira Mono', 'Consolas', monospace;
+    
+    /* === Newsprint Texture Pattern === */
+    /* Actual newspaper texture - subtle paper grain, ink dots, and newsprint feel */
+    --newsprint-texture: url('data:image/svg+xml;utf8,<svg width="300" height="300" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="newsprint" x="0" y="0" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.4" fill="%23000000" fill-opacity="0.012"/><circle cx="4" cy="2" r="0.3" fill="%23000000" fill-opacity="0.010"/><circle cx="2" cy="4" r="0.35" fill="%23000000" fill-opacity="0.011"/><circle cx="5" cy="5" r="0.25" fill="%23000000" fill-opacity="0.009"/><circle cx="3" cy="1" r="0.2" fill="%23000000" fill-opacity="0.008"/></pattern></defs><rect width="300" height="300" fill="url(%23newsprint)"/></svg>');
+    
+    /* === Background Patterns === */
+    --pattern-washi: linear-gradient(180deg, 
+        transparent 0%, 
+        rgba(24, 24, 24, 0.008) 50%, 
+        transparent 100%);
+    
+    /* Newspaper column grid - subtle vertical lines */
+    --pattern-grid: repeating-linear-gradient(90deg,
+        transparent,
+        transparent 319px,
+        rgba(24, 24, 24, 0.015) 319px,
+        rgba(24, 24, 24, 0.015) 320px);
+    
+    /* === Animation Timing === */
+    --animation-speed: 0.3s;
+    --animation-slow: 3s;
+    --hover-lift: -6px;
+}
+
+/* === Body & Background === */
+:root[data-theme="modern-editorial"] body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-serif);
+    letter-spacing: 0.01em;
+    position: relative;
+}
+
+/* Newsprint texture background - actual newspaper feel */
+:root[data-theme="modern-editorial"] body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+        var(--pattern-washi),
+        var(--newsprint-texture) repeat,
+        var(--bg-primary);
+    background-size: 100% 100%, 300px 300px, cover;
+    opacity: 1;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Newspaper column grid overlay - subtle vertical lines */
+:root[data-theme="modern-editorial"] body::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--pattern-grid);
+    background-size: 320px 100%;
+    opacity: 0.3;
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* Graphite/Ink Smudges - Paper-Fu micro-detail */
+/* Positioned organic smudges that look like hand-smudged ink */
+/* Using main and container pseudo-elements since body::after is used for grid */
+
+/* Smudge 1 - Top left area */
+:root[data-theme="modern-editorial"] main::before {
+    content: '';
+    position: fixed;
+    top: 15%;
+    left: 8%;
+    width: 180px;
+    height: 120px;
+    background: radial-gradient(ellipse at 30% 40%, 
+        rgba(24, 24, 24, 0.15) 0%, 
+        rgba(24, 24, 24, 0.08) 40%,
+        transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-25deg) scale(1.2);
+    filter: blur(8px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+/* Smudge 2 - Right side middle */
+:root[data-theme="modern-editorial"] main::after {
+    content: '';
+    position: fixed;
+    top: 65%;
+    right: 12%;
+    width: 200px;
+    height: 140px;
+    background: radial-gradient(ellipse at 60% 50%, 
+        rgba(24, 24, 24, 0.12) 0%, 
+        rgba(24, 24, 24, 0.06) 35%,
+        transparent 65%);
+    border-radius: 50%;
+    transform: rotate(15deg) scale(1.1);
+    filter: blur(10px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* Smudge 3 - Bottom left */
+:root[data-theme="modern-editorial"] .container::before {
+    content: '';
+    position: fixed;
+    bottom: 20%;
+    left: 15%;
+    width: 160px;
+    height: 100px;
+    background: radial-gradient(ellipse at 40% 30%, 
+        rgba(24, 24, 24, 0.14) 0%, 
+        rgba(24, 24, 24, 0.07) 45%,
+        transparent 70%);
+    border-radius: 50%;
+    transform: rotate(-18deg) scale(0.9);
+    filter: blur(7px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.55;
+}
+
+/* Smudge 4 - Top right corner */
+:root[data-theme="modern-editorial"] .container::after {
+    content: '';
+    position: fixed;
+    top: 25%;
+    right: 5%;
+    width: 140px;
+    height: 90px;
+    background: radial-gradient(ellipse at 50% 60%, 
+        rgba(24, 24, 24, 0.13) 0%, 
+        rgba(24, 24, 24, 0.06) 38%,
+        transparent 68%);
+    border-radius: 50%;
+    transform: rotate(22deg) scale(1.0);
+    filter: blur(9px);
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.52;
+}
+
+/* === Header - Fix White on White === */
+:root[data-theme="modern-editorial"] .site-header {
+    background: var(--bg-secondary) !important;
+    border-bottom: 3px solid var(--accent-primary);
+    box-shadow: var(--shadow-medium);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* Header title - FIXED: Dark text on light background - FORCE OVERRIDE */
+:root[data-theme="modern-editorial"] .site-header .logo h1,
+:root[data-theme="modern-editorial"] .header-content .logo h1,
+:root[data-theme="modern-editorial"] .logo h1 {
+    color: #181818 !important;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-shadow: none !important;
+    -webkit-text-fill-color: #181818 !important;
+}
+
+:root[data-theme="modern-editorial"] .site-header .logo .bracket,
+:root[data-theme="modern-editorial"] .header-content .logo .bracket,
+:root[data-theme="modern-editorial"] .logo .bracket {
+    color: #181818 !important;
+    font-weight: 900;
+    -webkit-text-fill-color: #181818 !important;
+}
+
+:root[data-theme="modern-editorial"] .site-header .tagline,
+:root[data-theme="modern-editorial"] .header-content .tagline,
+:root[data-theme="modern-editorial"] .tagline {
+    color: #444444 !important;
+    -webkit-text-fill-color: #444444 !important;
+}
+
+/* Navigation links */
+:root[data-theme="modern-editorial"] .main-nav a {
+    color: var(--text-secondary) !important;
+    background: transparent;
+    border: 1px solid transparent;
+    transition: all var(--animation-speed) ease;
+}
+
+:root[data-theme="modern-editorial"] .main-nav a:hover,
+:root[data-theme="modern-editorial"] .main-nav a.active {
+    color: var(--text-primary) !important;
+    background: var(--bg-paper);
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-soft);
+}
+
+:root[data-theme="modern-editorial"] .main-nav .admin-link {
+    background: var(--accent-primary) !important;
+    color: #ffffff !important;
+    border-color: var(--accent-primary);
+}
+
+:root[data-theme="modern-editorial"] .main-nav .admin-link:hover {
+    background: var(--accent-hover) !important;
+}
+
+/* Header accent line */
+:root[data-theme="modern-editorial"] .site-header::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 5%;
+    right: 5%;
+    height: 1px;
+    background: linear-gradient(90deg, 
+        transparent, 
+        var(--accent-primary) 20%,
+        var(--accent-primary) 80%,
+        transparent);
+    opacity: 0.3;
+}
+
+/* === Hero Section - Paper-Fu Layered === */
+:root[data-theme="modern-editorial"] .hero {
+    padding: 6rem 0 4rem;
+    text-align: center;
+    position: relative;
+    background: var(--bg-paper) !important;
+    margin: 3rem 0;
+    border: var(--border-paper);
+    box-shadow: var(--shadow-layer-1);
+    /* Remove any gradient backgrounds */
+    background-image: none !important;
+}
+
+/* Hero layered shadow effect */
+:root[data-theme="modern-editorial"] .hero::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: -12px;
+    bottom: -12px;
+    background: var(--bg-paper-light);
+    z-index: -2;
+    box-shadow: var(--shadow-layer-2);
+    filter: blur(2px);
+    opacity: 0.8;
+}
+
+:root[data-theme="modern-editorial"] .hero::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    right: -24px;
+    bottom: -24px;
+    background: var(--bg-paper-shadow);
+    z-index: -3;
+    box-shadow: var(--shadow-layer-3);
+    filter: blur(3px);
+    opacity: 0.6;
+}
+
+/* Hero title - FIXED: Dark text - FORCE VISIBLE */
+/* Override base gradient text effect that makes text transparent */
+:root[data-theme="modern-editorial"] .hero-title,
+:root[data-theme="modern-editorial"] .masthead,
+:root[data-theme="modern-editorial"] .hero .hero-title,
+:root[data-theme="modern-editorial"] .hero .masthead,
+:root[data-theme="modern-editorial"] h2.hero-title,
+:root[data-theme="modern-editorial"] h2.masthead {
+    font-family: var(--font-serif);
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    color: #181818 !important;
+    -webkit-text-fill-color: #181818 !important;
+    text-align: center;
+    text-transform: uppercase;
+    border-bottom: 4px double #181818 !important;
+    margin: 2rem 0 1.5rem 0;
+    padding-bottom: 0.75rem;
+    position: relative;
+    z-index: 1;
+    text-shadow: none !important;
+    /* CRITICAL: Remove gradient background that makes text transparent */
+    background: transparent !important;
+    background-image: none !important;
+    -webkit-background-clip: unset !important;
+    background-clip: unset !important;
+    filter: none !important;
+}
+
+/* Hero description */
+:root[data-theme="modern-editorial"] .hero-description {
+    color: var(--text-secondary);
+    font-size: 1.25rem;
+    line-height: 1.8;
+    max-width: 700px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+/* Newspaper columns effect */
+:root[data-theme="modern-editorial"] .newspaper-columns {
+    background-image: repeating-linear-gradient(90deg, 
+        transparent 0, 
+        transparent 319px, 
+        rgba(24, 24, 24, 0.03) 319px, 
+        rgba(24, 24, 24, 0.03) 320px);
+    background-size: 320px 100%;
+    position: relative;
+}
+
+/* === Paper Stack - Core Paper-Fu Layering === */
+:root[data-theme="modern-editorial"] .paper-stack {
+    position: relative;
+    z-index: 2;
+}
+
+/* First shadow layer */
+:root[data-theme="modern-editorial"] .paper-stack::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    right: -8px;
+    bottom: -8px;
+    background: var(--bg-paper-light);
+    z-index: -2;
+    box-shadow: var(--shadow-layer-1);
+    filter: blur(1.5px);
+    opacity: 0.75;
+}
+
+/* Second shadow layer */
+:root[data-theme="modern-editorial"] .paper-stack::after {
+    content: '';
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    right: -16px;
+    bottom: -16px;
+    background: var(--bg-paper-shadow);
+    z-index: -3;
+    box-shadow: var(--shadow-layer-2);
+    filter: blur(2.5px);
+    opacity: 0.5;
+}
+
+/* === Subscribe Widget - Paper-Fu Card === */
+:root[data-theme="modern-editorial"] .subscribe-widget {
+    background: var(--bg-paper);
+    border: var(--border-paper);
+    border-radius: 0;
+    padding: 3.5rem;
+    margin: 4rem 0;
+    box-shadow: var(--shadow-layer-1);
+    position: relative;
+    overflow: visible;
+    transform: rotate(-0.2deg);
+}
+
+/* Washi tape piece - Paper-Fu micro-detail */
+:root[data-theme="modern-editorial"] .subscribe-widget::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    right: 20%;
+    width: 90px;
+    height: 28px;
+    background: var(--tape-color);
+    border: 1px solid rgba(24, 24, 24, 0.15);
+    border-radius: 2px;
+    transform: rotate(3deg);
+    box-shadow: 
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 2px 6px rgba(24, 24, 24, 0.1);
+    opacity: var(--tape-opacity);
+    z-index: 10;
+}
+
+/* Subscribe widget layered shadows */
+:root[data-theme="modern-editorial"] .subscribe-widget::after {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    right: -12px;
+    bottom: -12px;
+    background: var(--bg-paper-light);
+    z-index: -2;
+    box-shadow: var(--shadow-layer-2);
+    filter: blur(2px);
+    opacity: 0.7;
+}
+
+/* Subscribe content - FIXED: Dark text */
+:root[data-theme="modern-editorial"] .subscribe-content h3 {
+    color: var(--text-primary) !important;
+    font-size: 2.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+}
+
+:root[data-theme="modern-editorial"] .subscribe-content > p {
+    color: var(--text-secondary) !important;
+    margin-bottom: 2rem;
+}
+
+/* Form inputs */
+:root[data-theme="modern-editorial"] .subscribe-form input {
+    background: var(--bg-paper-light) !important;
+    color: var(--text-primary) !important;
+    border: 1.5px solid var(--accent-primary) !important;
+    padding: 1rem;
+    font-size: 1rem;
+    font-family: var(--font-sans);
+    transition: all var(--animation-speed) ease;
+}
+
+:root[data-theme="modern-editorial"] .subscribe-form input:focus {
+    outline: none;
+    border-color: var(--accent-primary);
+    box-shadow: 
+        0 0 0 3px rgba(24, 24, 24, 0.1),
+        var(--shadow-soft);
+    background: var(--bg-paper) !important;
+}
+
+:root[data-theme="modern-editorial"] .subscribe-form input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Subscribe button */
+:root[data-theme="modern-editorial"] .subscribe-form button {
+    background: linear-gradient(90deg, #222 0%, #444 100%) !important;
+    color: #ffffff !important;
+    border: 2px solid var(--accent-primary) !important;
+    padding: 1.125rem 2.5rem;
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all var(--animation-speed) ease;
+    box-shadow: var(--shadow-soft);
+    position: relative;
+    overflow: hidden;
+}
+
+:root[data-theme="modern-editorial"] .subscribe-form button:hover {
+    background: linear-gradient(90deg, #333 0%, #555 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+:root[data-theme="modern-editorial"] .subscriber-count {
+    color: var(--text-muted) !important;
+    margin-top: 1rem;
+    font-size: 0.9rem;
+}
+
+:root[data-theme="modern-editorial"] .subscriber-count span {
+    color: var(--text-primary) !important;
+    font-weight: bold;
+}
+
+/* === Post Cards - Paper-Fu Layered === */
+:root[data-theme="modern-editorial"] .post-card {
+    background: var(--bg-paper);
+    border: var(--border-paper);
+    border-radius: 0;
+    box-shadow: var(--shadow-layer-1);
+    position: relative;
+    overflow: visible;
+    font-family: var(--font-serif);
+    z-index: 1;
+    margin-bottom: 3rem;
+    transition: all var(--animation-speed) ease;
+}
+
+/* First shadow layer */
+:root[data-theme="modern-editorial"] .post-card::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: -10px;
+    bottom: -10px;
+    background: var(--bg-paper-light);
+    z-index: -2;
+    box-shadow: var(--shadow-layer-2);
+    filter: blur(2px);
+    opacity: 0.7;
+}
+
+/* Second shadow layer */
+:root[data-theme="modern-editorial"] .post-card::after {
+    content: '';
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: -20px;
+    bottom: -20px;
+    background: var(--bg-paper-shadow);
+    z-index: -3;
+    box-shadow: var(--shadow-layer-3);
+    filter: blur(3px);
+    opacity: 0.5;
+}
+
+/* Hover effect with slight rotation - Paper-Fu tactile */
+:root[data-theme="modern-editorial"] .post-card:hover {
+    transform: translateY(-6px) rotate(-0.3deg) scale(1.01);
+    box-shadow: var(--shadow-strong);
+    border-color: var(--accent-primary);
+}
+
+/* Post title - FIXED: Dark text */
+:root[data-theme="modern-editorial"] .post-title,
+:root[data-theme="modern-editorial"] .post-header h1 {
+    font-family: var(--font-serif);
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: var(--text-primary) !important;
+    text-shadow: none;
+    border-bottom: 2px solid var(--accent-primary);
+    padding-bottom: 0.5em;
+    margin-bottom: 0.75em;
+    text-transform: uppercase;
+}
+
+/* Post meta */
+:root[data-theme="modern-editorial"] .post-meta,
+:root[data-theme="modern-editorial"] .post-header-meta {
+    color: var(--text-muted) !important;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    letter-spacing: 0.02em;
+    border-bottom: 1px solid var(--accent-tertiary);
+    padding-bottom: 0.5em;
+    margin-bottom: 1em;
+}
+
+/* Post excerpt */
+:root[data-theme="modern-editorial"] .post-excerpt {
+    color: var(--text-secondary) !important;
+    font-family: var(--font-serif);
+    font-size: 1.05rem;
+    background: var(--bg-paper-light);
+    border-left: 4px solid var(--accent-primary);
+    padding: 0.75rem 1.25rem;
+    margin-bottom: 1.5rem;
+    border-radius: 0;
+    text-align: justify;
+    line-height: 1.7;
+}
+
+/* Post tags with tape - Paper-Fu micro-detail */
+:root[data-theme="modern-editorial"] .post-tag {
+    background: var(--bg-paper-light);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--accent-primary);
+    border-radius: 0;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 600;
+    padding: 0.5rem 1rem;
+    margin-right: 0.5rem;
+    margin-bottom: 0.5rem;
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    box-shadow: var(--shadow-soft);
+    transition: all var(--animation-speed) ease;
+}
+
+/* Tape piece on tag - Paper-Fu micro-detail */
+:root[data-theme="modern-editorial"] .post-tag::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    right: 10px;
+    width: 24px;
+    height: 12px;
+    background: var(--tape-color);
+    border: 1px solid rgba(24, 24, 24, 0.15);
+    border-radius: 1px;
+    transform: rotate(-8deg);
+    opacity: var(--tape-opacity);
+    box-shadow: 0 1px 3px rgba(24, 24, 24, 0.1);
+}
+
+:root[data-theme="modern-editorial"] .post-tag:hover {
+    background: var(--accent-primary);
+    color: #ffffff !important;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+/* Post content */
+:root[data-theme="modern-editorial"] .post-body,
+:root[data-theme="modern-editorial"] .post-content {
+    font-family: var(--font-sans);
+    color: var(--text-primary) !important;
+    text-align: justify;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+
+/* Drop cap - editorial style */
+:root[data-theme="modern-editorial"] .post-body p:first-of-type::first-letter {
+    float: left;
+    font-size: 3.5em;
+    line-height: 1;
+    font-family: var(--font-serif);
+    font-weight: bold;
+    margin-right: 0.15em;
+    color: var(--text-primary);
+    padding-right: 0.1em;
+    border-right: 2px solid var(--accent-primary);
+    padding-right: 0.2em;
+    margin-right: 0.2em;
+}
+
+/* === Sticky Note - Paper-Fu Element === */
+:root[data-theme="modern-editorial"] .sticky-note {
+    background: var(--sticky-yellow);
+    color: var(--text-primary) !important;
+    padding: 1.25rem 1.5rem;
+    border-radius: 2px;
+    transform: rotate(2.5deg);
+    box-shadow: 
+        var(--shadow-medium),
+        inset 0 -2px 0 rgba(24, 24, 24, 0.1);
+    font-family: var(--font-serif);
+    font-size: 0.92rem;
+    font-weight: 500;
+    font-style: italic;
+    z-index: 10;
+    border: 1px solid rgba(24, 24, 24, 0.2);
+    position: relative;
+    /* NO ANIMATION - too distracting */
+    animation: none !important;
+}
+
+/* Tape holding sticky note */
+:root[data-theme="modern-editorial"] .sticky-note::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 20px;
+    background: var(--tape-color);
+    border: 1px solid rgba(24, 24, 24, 0.15);
+    border-radius: 2px;
+    opacity: var(--tape-opacity);
+    box-shadow: 0 1px 3px rgba(24, 24, 24, 0.1);
+}
+
+/* Remove sticky note animation - too much motion */
+@keyframes stickyBounce {
+    0%, 100% { transform: rotate(2.5deg); }
+}
+
+/* === Floating Badge - Paper-Fu Element - NO ANIMATION === */
+:root[data-theme="modern-editorial"] .floating-badge,
+:root[data-theme="modern-editorial"] .you-matter-btn {
+    background: linear-gradient(135deg, #333 0%, #181818 100%) !important;
+    color: #ffffff !important;
+    border: 2px solid var(--accent-primary) !important;
+    font-weight: 700;
+    box-shadow: var(--shadow-medium);
+    border-radius: 0;
+    padding: 1rem 1.75rem;
+    position: fixed !important;
+    bottom: 30px !important;
+    right: 30px !important;
+    z-index: 1000 !important;
+    cursor: pointer;
+    /* REMOVE ALL ANIMATIONS */
+    animation: none !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    /* Remove paper-stack layering effects */
+    transform: none !important;
+}
+
+/* Override paper-stack effects on floating badge */
+:root[data-theme="modern-editorial"] .floating-badge.paper-stack::before,
+:root[data-theme="modern-editorial"] .floating-badge.paper-stack::after,
+:root[data-theme="modern-editorial"] .you-matter-btn.paper-stack::before,
+:root[data-theme="modern-editorial"] .you-matter-btn.paper-stack::after {
+    display: none !important;
+}
+
+/* Remove base animation override */
+:root[data-theme="modern-editorial"] .floating-badge:hover,
+:root[data-theme="modern-editorial"] .you-matter-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow: var(--shadow-strong) !important;
+}
+
+/* Tape on badge - Paper-Fu micro-detail */
+:root[data-theme="modern-editorial"] .floating-badge::before {
+    content: '';
+    position: absolute;
+    top: -8px;
+    left: 20%;
+    width: 40px;
+    height: 16px;
+    background: var(--tape-color);
+    border: 1px solid rgba(24, 24, 24, 0.2);
+    border-radius: 1px;
+    transform: rotate(-5deg);
+    opacity: var(--tape-opacity);
+    box-shadow: 0 1px 3px rgba(24, 24, 24, 0.1);
+}
+
+/* === Section Headers === */
+:root[data-theme="modern-editorial"] .section-header h2 {
+    color: var(--text-primary) !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid var(--accent-primary);
+    padding-bottom: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+/* === Footer === */
+:root[data-theme="modern-editorial"] .site-footer {
+    background: var(--bg-secondary);
+    border-top: 3px solid var(--accent-primary);
+    margin-top: 6rem;
+}
+
+:root[data-theme="modern-editorial"] .footer-section h3 {
+    color: var(--text-primary) !important;
+}
+
+:root[data-theme="modern-editorial"] .footer-section p,
+:root[data-theme="modern-editorial"] .social-links a {
+    color: var(--text-secondary) !important;
+}
+
+:root[data-theme="modern-editorial"] .social-links a:hover {
+    color: var(--text-primary) !important;
+}
+
+/* === Tag Buttons === */
+:root[data-theme="modern-editorial"] .tag-button {
+    background: var(--bg-paper-light);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--accent-primary);
+    border-radius: 0;
+    padding: 0.65rem 1.25rem;
+    font-family: var(--font-sans);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all var(--animation-speed) ease;
+    position: relative;
+    box-shadow: var(--shadow-soft);
+}
+
+/* Tape on tag button */
+:root[data-theme="modern-editorial"] .tag-button::before {
+    content: '';
+    position: absolute;
+    top: -4px;
+    right: 12px;
+    width: 20px;
+    height: 10px;
+    background: var(--tape-color);
+    border: 1px solid rgba(24, 24, 24, 0.15);
+    border-radius: 1px;
+    transform: rotate(-10deg);
+    opacity: var(--tape-opacity);
+}
+
+:root[data-theme="modern-editorial"] .tag-button:hover {
+    background: var(--bg-paper);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-medium);
+}
+
+:root[data-theme="modern-editorial"] .tag-button.active {
+    background: var(--accent-primary);
+    color: #ffffff !important;
+    border-color: var(--accent-primary);
+    box-shadow: var(--shadow-medium);
+}
+
+/* === Pagination === */
+:root[data-theme="modern-editorial"] .page-btn {
+    background: var(--bg-paper-light);
+    color: var(--text-primary) !important;
+    border: 1px solid var(--accent-primary);
+    border-radius: 0;
+    padding: 0.75rem 1.25rem;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all var(--animation-speed) ease;
+}
+
+:root[data-theme="modern-editorial"] .page-btn:hover,
+:root[data-theme="modern-editorial"] .page-btn.active {
+    background: var(--accent-primary);
+    color: #ffffff !important;
+    box-shadow: var(--shadow-soft);
+}
+
+/* === Remove All Base Animations === */
+/* Override any animations from base styles.css */
+:root[data-theme="modern-editorial"] .floating-badge {
+    animation: none !important;
+}
+
+:root[data-theme="modern-editorial"] .hero::before,
+:root[data-theme="modern-editorial"] .hero::after {
+    animation: none !important;
+}
+
+/* === Responsive Adjustments === */
+@media (max-width: 768px) {
+    :root[data-theme="modern-editorial"] .hero-title,
+    :root[data-theme="modern-editorial"] .masthead {
+        font-size: 2rem;
+    }
+    
+    :root[data-theme="modern-editorial"] .hero-description {
+        font-size: 1.1rem;
+    }
+    
+    :root[data-theme="modern-editorial"] .subscribe-widget {
+        padding: 2rem;
+    }
+}

@@ -1,0 +1,110 @@
+/* ============================================
+   THEME: Zen Garden - Japanese Minimalism
+   Description: Peaceful, natural, contemplative
+   Colors: Moss green, bamboo, cherry blossom
+   ============================================ */
+
+:root[data-theme="zen-garden"] {
+    /* === Background Layers === */
+    --bg-primary: #1a1d1a;           /* Deep charcoal */
+    --bg-secondary: #242824;         /* Stone gray */
+    --bg-tertiary: #2d322d;          /* Moss shadow */
+    --bg-paper: #34393a;             /* Washi paper gray */
+    --bg-paper-light: #3d4344;       /* Light stone */
+    
+    /* === Text Colors === */
+    --text-primary: #e8ebe8;         /* Soft white */
+    --text-secondary: #b8beb8;       /* Pale sage */
+    --text-muted: #8a918a;           /* Weathered stone */
+    
+    /* === Zen Accent Colors === */
+    --accent-primary: #7a9b76;       /* Moss green */
+    --accent-secondary: #a8836f;     /* Warm bamboo */
+    --accent-tertiary: #d4a5a5;      /* Cherry blossom pink */
+    --accent-hover: #8fb38a;         /* Fresh bamboo */
+    --zen-sand: #c9b8a3;             /* Sand */
+    --zen-stone: #6b7370;            /* River stone */
+    --zen-water: #4a6b6a;            /* Still water */
+    --zen-cherry: #e6b5c3;           /* Sakura */
+    
+    /* === Shadows === */
+    --shadow-soft: 0 4px 24px rgba(0, 0, 0, 0.15);
+    --shadow-medium: 0 8px 40px rgba(0, 0, 0, 0.20);
+    --shadow-strong: 0 16px 64px rgba(0, 0, 0, 0.25);
+    --shadow-zen: 0 2px 12px rgba(122, 155, 118, 0.15);
+    --shadow-glow: 0 0 20px rgba(122, 155, 118, 0.12);
+    
+    /* === Paper-Fu Elements === */
+    --border-color: rgba(122, 155, 118, 0.2);
+    --border-paper: 1px solid rgba(122, 155, 118, 0.15);
+    --tape-color: #c9b8a3;
+    --tape-opacity: 0.5;
+    --sticky-yellow: #f4e4c1;
+    
+    /* === Background Patterns === */
+    --pattern-washi: repeating-linear-gradient(0deg, 
+        transparent, 
+        transparent 2px, 
+        rgba(201, 184, 163, 0.02) 2px, 
+        rgba(201, 184, 163, 0.02) 4px);
+    
+    --pattern-bamboo: linear-gradient(90deg, rgba(122, 155, 118, 0.03) 1px, transparent 1px),
+                      linear-gradient(rgba(122, 155, 118, 0.03) 1px, transparent 1px);
+    --pattern-size: 50px 50px;
+    
+    /* === Special Effects === */
+    --hero-gradient: radial-gradient(circle at center, rgba(122, 155, 118, 0.08) 0%, transparent 60%);
+    --card-glow: linear-gradient(135deg, var(--accent-primary), var(--accent-tertiary));
+    --card-overlay: linear-gradient(135deg, rgba(122, 155, 118, 0.06) 0%, rgba(212, 165, 165, 0.04) 100%);
+    
+    /* === Typography === */
+    --font-serif: 'Georgia', 'Times New Roman', serif;
+    --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    --font-mono: 'Courier New', Courier, monospace;
+    
+    /* === Interactive States === */
+    --hover-lift: -8px;
+    --hover-rotation: 0.3deg;
+    --hover-scale: 1.08;
+    
+    /* === Animation Timing === */
+    --animation-speed: 0.4s;
+    --animation-slow: 4s;
+}
+
+/* Zen Garden Specific Background Texture */
+:root[data-theme="zen-garden"] body::before {
+    background: 
+        radial-gradient(circle at 15% 20%, rgba(122, 155, 118, 0.04) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(168, 131, 111, 0.03) 0%, transparent 40%),
+        repeating-linear-gradient(
+            0deg,
+            transparent,
+            transparent 2px,
+            rgba(201, 184, 163, 0.02) 2px,
+            rgba(201, 184, 163, 0.02) 4px
+        );
+    background-size: 100% 100%, 100% 100%, 100% 100%;
+    opacity: 0.6;
+}
+
+:root[data-theme="zen-garden"] body::after {
+    background: 
+        linear-gradient(90deg, transparent 98%, rgba(122, 155, 118, 0.02) 98%),
+        linear-gradient(rgba(122, 155, 118, 0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.3;
+}
+
+/* Cherry Blossom Decorations */
+:root[data-theme="zen-garden"] .hero::before {
+    content: '🌸';
+    font-size: 2rem;
+    opacity: 0.08;
+}
+
+:root[data-theme="zen-garden"] .hero::after {
+    content: '🌸';
+    font-size: 1.5rem;
+    opacity: 0.06;
+}
